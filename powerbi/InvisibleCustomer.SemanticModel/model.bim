@@ -1,0 +1,417 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "expressions": [
+      {
+        "name": "ProjectRoot",
+        "kind": "m",
+        "expression": "\"C:\\Users\\WIN11\\Downloads\\the-invisible-customer\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Experiment",
+        "columns": [
+          {
+            "name": "source_row_id",
+            "dataType": "int64",
+            "sourceColumn": "source_row_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "recency",
+            "dataType": "int64",
+            "sourceColumn": "recency",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "history_segment",
+            "dataType": "string",
+            "sourceColumn": "history_segment",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "history_cents",
+            "dataType": "int64",
+            "sourceColumn": "history_cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "mens",
+            "dataType": "int64",
+            "sourceColumn": "mens",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "womens",
+            "dataType": "int64",
+            "sourceColumn": "womens",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "area_type",
+            "dataType": "string",
+            "sourceColumn": "area_type",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "newbie",
+            "dataType": "int64",
+            "sourceColumn": "newbie",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "visit",
+            "dataType": "int64",
+            "sourceColumn": "visit",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "conversion",
+            "dataType": "int64",
+            "sourceColumn": "conversion",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "spend_cents",
+            "dataType": "int64",
+            "sourceColumn": "spend_cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Audience",
+            "dataType": "string",
+            "sourceColumn": "Audience",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Assigned",
+            "expression": [
+              "COUNTROWS('Experiment')"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Visitors",
+            "expression": [
+              "SUM('Experiment'[visit])"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Buyers",
+            "expression": [
+              "SUM('Experiment'[conversion])"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Sales USD",
+            "expression": [
+              "DIVIDE(SUM('Experiment'[spend_cents]), 100)"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Conversion Rate",
+            "expression": [
+              "DIVIDE([Buyers], [Assigned])"
+            ],
+            "formatString": "0.000%",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Visit Rate",
+            "expression": [
+              "DIVIDE([Visitors], [Assigned])"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Sales per Customer",
+            "expression": [
+              "DIVIDE([Sales USD], [Assigned])"
+            ],
+            "formatString": "$0.000",
+            "displayFolder": "Campaign"
+          },
+          {
+            "name": "Mens Lift pp",
+            "expression": [
+              "VAR SentRate = CALCULATE([Conversion Rate], 'Experiment'[segment] = \"Mens E-Mail\")",
+              "        VAR BaseRate = CALCULATE([Conversion Rate], 'Experiment'[segment] = \"No E-Mail\")",
+              "        RETURN IF(NOT ISBLANK(SentRate) && NOT ISBLANK(BaseRate), 100 * (SentRate - BaseRate))"
+            ],
+            "formatString": "+0.000;-0.000;0.000",
+            "displayFolder": "Uplift"
+          },
+          {
+            "name": "Womens Lift pp",
+            "expression": [
+              "VAR SentRate = CALCULATE([Conversion Rate], 'Experiment'[segment] = \"Womens E-Mail\")",
+              "        VAR BaseRate = CALCULATE([Conversion Rate], 'Experiment'[segment] = \"No E-Mail\")",
+              "        RETURN IF(NOT ISBLANK(SentRate) && NOT ISBLANK(BaseRate), 100 * (SentRate - BaseRate))"
+            ],
+            "formatString": "+0.000;-0.000;0.000",
+            "displayFolder": "Uplift"
+          },
+          {
+            "name": "Mens Lift USD",
+            "expression": [
+              "VAR SentSales = CALCULATE([Sales per Customer], 'Experiment'[segment] = \"Mens E-Mail\")",
+              "        VAR BaseSales = CALCULATE([Sales per Customer], 'Experiment'[segment] = \"No E-Mail\")",
+              "        RETURN IF(NOT ISBLANK(SentSales) && NOT ISBLANK(BaseSales), SentSales - BaseSales)"
+            ],
+            "formatString": "+$0.00;-$0.00;$0.00",
+            "displayFolder": "Uplift"
+          },
+          {
+            "name": "Womens Lift USD",
+            "expression": [
+              "VAR SentSales = CALCULATE([Sales per Customer], 'Experiment'[segment] = \"Womens E-Mail\")",
+              "        VAR BaseSales = CALCULATE([Sales per Customer], 'Experiment'[segment] = \"No E-Mail\")",
+              "        RETURN IF(NOT ISBLANK(SentSales) && NOT ISBLANK(BaseSales), SentSales - BaseSales)"
+            ],
+            "formatString": "+$0.00;-$0.00;$0.00",
+            "displayFolder": "Uplift"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Experiment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"\\data\\processed\\hillstrom_clean.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"source_row_id\", Int64.Type}, {\"recency\", Int64.Type}, {\"history_segment\", type text}, {\"history_cents\", Int64.Type}, {\"mens\", Int64.Type}, {\"womens\", Int64.Type}, {\"area_type\", type text}, {\"newbie\", Int64.Type}, {\"channel\", type text}, {\"segment\", type text}, {\"visit\", Int64.Type}, {\"conversion\", Int64.Type}, {\"spend_cents\", Int64.Type}}, \"en-US\"),",
+                "    Ready = Table.AddColumn(Typed, \"Audience\", each (if [newbie] = 1 then \"New\" else \"Existing\") & \" / \" & [channel], type text)",
+                "in",
+                "    Ready"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Budget",
+        "columns": [
+          {
+            "name": "reach_pct",
+            "dataType": "int64",
+            "sourceColumn": "reach_pct",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "sends",
+            "dataType": "int64",
+            "sourceColumn": "sends",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "extra_buyers",
+            "dataType": "double",
+            "sourceColumn": "extra_buyers",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "incremental_sales_usd",
+            "dataType": "double",
+            "sourceColumn": "incremental_sales_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "delivery_usd",
+            "dataType": "double",
+            "sourceColumn": "delivery_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_contribution_usd",
+            "dataType": "double",
+            "sourceColumn": "net_contribution_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "roi_pct",
+            "dataType": "double",
+            "sourceColumn": "roi_pct",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "margin_pct",
+            "dataType": "double",
+            "sourceColumn": "margin_pct",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "unit_cost_usd",
+            "dataType": "double",
+            "sourceColumn": "unit_cost_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_95_low_usd",
+            "dataType": "double",
+            "sourceColumn": "net_95_low_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_95_high_usd",
+            "dataType": "double",
+            "sourceColumn": "net_95_high_usd",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Reach",
+            "dataType": "double",
+            "sourceColumn": "Reach",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Emails Sent",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[sends]))"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "Cost USD",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[delivery_usd]))"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "Extra Sales USD",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[incremental_sales_usd]))"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "Net USD",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[net_contribution_usd]))"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "ROI",
+            "expression": [
+              "DIVIDE([Net USD], [Cost USD])"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "Low 95 USD",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[net_95_low_usd]))"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Scenarios"
+          },
+          {
+            "name": "High 95 USD",
+            "expression": [
+              "IF(COUNTROWS('Budget') = 1, SELECTEDVALUE('Budget'[net_95_high_usd]))"
+            ],
+            "formatString": "$#,0.00;-$#,0.00;$0.00",
+            "displayFolder": "Scenarios"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Budget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"\\outputs\\budget_scenarios.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"reach_pct\", Int64.Type}, {\"strategy\", type text}, {\"sends\", Int64.Type}, {\"extra_buyers\", type number}, {\"incremental_sales_usd\", type number}, {\"delivery_usd\", type number}, {\"net_contribution_usd\", type number}, {\"roi_pct\", type number}, {\"margin_pct\", type number}, {\"unit_cost_usd\", type number}, {\"net_95_low_usd\", type number}, {\"net_95_high_usd\", type number}}, \"en-US\"),",
+                "    Ready = Table.AddColumn(Typed, \"Reach\", each [reach_pct] / 100, type number)",
+                "in",
+                "    Ready"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ProjectRoot\",\"Experiment\",\"Budget\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

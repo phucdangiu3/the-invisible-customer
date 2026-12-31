@@ -1,0 +1,17 @@
+{
+  "name": "Invisible Customer",
+  "dataColors": [
+    "#00796F",
+    "#5852AB",
+    "#8295A9",
+    "#B94F1B",
+    "#3F78AA",
+    "#B28C32"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#162F4B",
+  "tableAccent": "#00796F",
+  "good": "#00796F",
+  "bad": "#B94F1B",
+  "neutral": "#8295A9"
+}
