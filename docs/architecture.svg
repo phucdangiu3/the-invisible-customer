@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="696" viewBox="0 0 1200 696" role="img" aria-labelledby="title desc">
+<title id="title">Analysis architecture</title><desc id="desc">Raw assignments become a clean CSV. PostgreSQL and Python read this file independently. Notebook 03 exports budget scenarios. The two CSVs feed Power BI and a read-only Python check covers all three data files.</desc>
+<rect width="1200" height="696" rx="18" fill="#F4F8F9"/>
+<text x="35" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#00766B">THE INVISIBLE CUSTOMER     /     DATA FLOW</text>
+<text x="35" y="91" font-family="Arial, Liberation Sans, sans-serif" font-size="33" font-weight="700" text-anchor="start" fill="#122E45">From randomized assignments to a campaign decision</text>
+<text x="35" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#4C6374">The clean file feeds three analyses. Power BI reads the two local CSVs highlighted in green.</text>
+<rect x="34" y="167" width="275" height="145" rx="12" fill="#FFFFFF"/>
+<text x="53" y="198" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00766B">01   /   SOURCE</text>
+<text x="53" y="235" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">hillstrom.csv</text>
+<text x="53" y="268" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">64,000 assignments</text>
+<text x="53" y="293" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">3 randomized arms</text>
+<rect x="34" y="395" width="275" height="152" rx="12" fill="#D8F0EA"/>
+<text x="53" y="426" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00766B">02   /   NOTEBOOK 01</text>
+<text x="53" y="463" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">hillstrom_clean.csv</text>
+<text x="53" y="496" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Validate all 13 fields</text>
+<text x="53" y="521" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Store money in cents</text>
+<path d="M171 312 L171 381" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M171 392 l-6 -12 h12Z" fill="#00766B"/>
+<rect x="418" y="164" width="326" height="125" rx="12" fill="#FFFFFF"/>
+<text x="437" y="195" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#5B51AA">POSTGRESQL   /   Q01–Q10</text>
+<text x="437" y="232" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">Business analysis</text>
+<text x="437" y="265" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">3 views and 10 queries</text>
+<rect x="418" y="304" width="326" height="125" rx="12" fill="#FFFFFF"/>
+<text x="437" y="335" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#5B51AA">PYTHON   /   NOTEBOOK 02</text>
+<text x="437" y="372" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">Incremental effects</text>
+<text x="437" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Holm tests and bootstrap</text>
+<rect x="418" y="444" width="326" height="126" rx="12" fill="#FFFFFF"/>
+<text x="437" y="475" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#5B51AA">PYTHON   /   NOTEBOOK 03</text>
+<text x="437" y="512" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">Budget simulation</text>
+<text x="437" y="545" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">6 audiences and 5 reach caps</text>
+<path d="M309 471 L359 471" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M359 227 L359 507" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M359 227 L403 227" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M411 227 l-10 -6 v12 Z" fill="#00766B"/>
+<path d="M359 366 L403 366" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M411 366 l-10 -6 v12 Z" fill="#00766B"/>
+<path d="M359 507 L403 507" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M411 507 l-10 -6 v12 Z" fill="#00766B"/>
+<rect x="830" y="164" width="336" height="197" rx="12" fill="#FFFFFF"/>
+<text x="849" y="195" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00766B">POWER BI   /   18 MEASURES</text>
+<text x="849" y="232" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">3 report pages</text>
+<text x="849" y="265" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Campaign Overview</text>
+<text x="849" y="290" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Audience Insights</text>
+<text x="849" y="315" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">Budget Decision</text>
+<rect x="830" y="444" width="336" height="126" rx="12" fill="#D8F0EA"/>
+<text x="849" y="475" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00766B">LOCAL OUTPUT</text>
+<text x="849" y="512" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">budget_scenarios.csv</text>
+<text x="849" y="545" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#4C6374">10 rows for two strategies</text>
+<path d="M744 507 L816 507" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M824 507 l-10 -6 v12 Z" fill="#00766B"/>
+<path d="M998 444 L998 379" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M998 367 l-6 12 h12Z" fill="#00766B"/>
+<path d="M359 227 L359 149" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M359 149 L784 149" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M784 149 L784 261" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M784 261 L816 261" fill="none" stroke="#00766B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M824 261 l-10 -6 v12 Z" fill="#00766B"/>
+<rect x="34" y="597" width="1132" height="72" rx="12" fill="#122E45"/>
+<text x="54" y="641" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#FFFFFF">check_quality.py</text>
+<text x="268" y="641" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#D7E9EC">Raw-to-clean parity   /   balance and lift   /   scenario totals   /   30% reach intervals</text>
+</svg>

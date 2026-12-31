@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="534" viewBox="0 0 1200 534" role="img" aria-labelledby="title desc">
+<title id="title">How much of the email groups’ spending was incremental?</title><desc id="desc">The two email groups spent $53,349.80. Using no email as the baseline puts the incremental share at 47.8%. A separate 30% reach simulation favors uniform selection, with substantial uncertainty.</desc>
+<rect width="1200" height="534" rx="18" fill="#F4F8F9"/>
+<text x="36" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#00766B">01    /    RANDOMIZED EXPERIMENT</text>
+<text x="36" y="90" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="700" text-anchor="start" fill="#122E45">About 48% of spending in the email groups was incremental</text>
+<text x="36" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#4C6374">Estimated from the no-email group over 14 days</text>
+<text x="1162" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#122E45">$53,349.80 observed</text>
+<rect x="36" y="154" width="1128" height="59" rx="8" fill="#00766B"/>
+<rect x="36" y="154" width="589" height="59" rx="8" fill="#D5E2E8"/>
+<rect x="610" y="154" width="15" height="59" rx="0" fill="#D5E2E8"/>
+<text x="56" y="191" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#122E45">$27,870.19   ·   Expected without email</text>
+<text x="649" y="191" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#FFFFFF">$25,479.61   ·   Estimated lift</text>
+<path d="M36 246 L1164 246" fill="none" stroke="#DCE7EC" stroke-width="2" stroke-linecap="round"/>
+<text x="36" y="284" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#00766B">02    /    BUDGET SIMULATION</text>
+<text x="36" y="326" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" fill="#122E45">What if we could send only 19,200 emails?</text>
+<text x="36" y="357" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#4C6374">Net contribution vs no email, USD</text>
+<text x="1164" y="357" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#4C6374">Point estimates with 95% bootstrap intervals</text>
+<path d="M288.0 377 L288.0 472" fill="none" stroke="#DCE7EC" stroke-width="2" stroke-linecap="round"/>
+<text x="288.0" y="502" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4C6374">−10,000</text>
+<path d="M498.0 377 L498.0 472" fill="none" stroke="#DCE7EC" stroke-width="2" stroke-linecap="round"/>
+<text x="498.0" y="502" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4C6374">−5,000</text>
+<path d="M708.0 377 L708.0 472" fill="none" stroke="#4C6374" stroke-width="2" stroke-linecap="round"/>
+<text x="708.0" y="502" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4C6374">0</text>
+<path d="M918.0 377 L918.0 472" fill="none" stroke="#DCE7EC" stroke-width="2" stroke-linecap="round"/>
+<text x="918.0" y="502" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4C6374">5,000</text>
+<text x="36" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#122E45">Uniform reach</text>
+<path d="M704.43 401 L990.19 401" fill="none" stroke="#00766B" stroke-width="5" stroke-linecap="round"/>
+<path d="M704.43 394 L704.43 408" fill="none" stroke="#00766B" stroke-width="3" stroke-linecap="round"/>
+<path d="M990.19 394 L990.19 408" fill="none" stroke="#00766B" stroke-width="3" stroke-linecap="round"/>
+<circle cx="847.97" cy="401" r="10" fill="#00766B" stroke="white" stroke-width="2"/>
+<text x="1164" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#00766B">+$3,333</text>
+<text x="36" y="459" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#122E45">Segment ranking</text>
+<path d="M328.11 452 L887.82 452" fill="none" stroke="#B44815" stroke-width="5" stroke-linecap="round"/>
+<path d="M328.11 445 L328.11 459" fill="none" stroke="#B44815" stroke-width="3" stroke-linecap="round"/>
+<path d="M887.82 445 L887.82 459" fill="none" stroke="#B44815" stroke-width="3" stroke-linecap="round"/>
+<circle cx="608.34" cy="452" r="10" fill="#B44815" stroke="white" stroke-width="2"/>
+<text x="1164" y="459" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#B44815">−$2,373</text>
+</svg>
