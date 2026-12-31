@@ -189,7 +189,8 @@ def budget(df):
     cols = ("reach_pct strategy sends extra_buyers incremental_sales_usd delivery_usd "
             "net_contribution_usd roi_pct margin_pct unit_cost_usd net_95_low_usd net_95_high_usd").split()
     require(list(data) == cols, "Budget schema changed")
-    data = data.set_index(["reach_pct", "strategy"], verify_integrity=True)
+    data = data.set_index(["reach_pct", "strategy"])
+    require(data.index.is_unique, "Duplicate budget key: each reach and strategy must appear once")
     strategies = ["Segment ranking", "Uniform reach"]
     expected = pd.MultiIndex.from_product([[10, 20, 30, 40, 50], strategies])
     require(set(data.index) == set(expected), "Expected 5 reach caps x 2 strategies")
